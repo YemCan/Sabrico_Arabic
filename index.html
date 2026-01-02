@@ -146,23 +146,85 @@
             color: var(--primary);
         }
 
-        /* Video Feed */
-        .video-container {
-            background-color: #000;
-            border-radius: 10px;
+        /* Animated Sign Area */
+        .animated-sign-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
             overflow: hidden;
             margin-bottom: 20px;
             position: relative;
-            height: 250px;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        .video-feed {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .sign-character {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            margin-bottom: 20px;
         }
 
-        .video-overlay {
+        .sign-head {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .sign-body {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 40px 40px 0 0;
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .sign-arm {
+            width: 60px;
+            height: 20px;
+            background: white;
+            border-radius: 10px;
+            position: absolute;
+            top: 50px;
+        }
+
+        .arm-left {
+            left: 10px;
+            transform: rotate(45deg);
+            animation: waveLeft 2s infinite ease-in-out;
+            transform-origin: right center;
+        }
+
+        .arm-right {
+            right: 10px;
+            transform: rotate(-45deg);
+            animation: waveRight 2s infinite ease-in-out;
+            transform-origin: left center;
+        }
+
+        @keyframes waveLeft {
+            0%, 100% { transform: rotate(45deg); }
+            50% { transform: rotate(90deg); }
+        }
+
+        @keyframes waveRight {
+            0%, 100% { transform: rotate(-45deg); }
+            50% { transform: rotate(-90deg); }
+        }
+
+        .sign-overlay {
             position: absolute;
             bottom: 0;
             right: 0;
@@ -176,12 +238,13 @@
             flex-wrap: wrap;
         }
 
-        .camera-controls {
+        /* Sign Controls */
+        .sign-controls {
             display: flex;
-            gap: 5px;
+            gap: 8px;
         }
 
-        .camera-controls button {
+        .sign-control-btn {
             background: rgba(255, 255, 255, 0.2);
             border: none;
             color: white;
@@ -195,7 +258,7 @@
             justify-content: center;
         }
 
-        .camera-controls button:hover {
+        .sign-control-btn:hover {
             background: rgba(255, 255, 255, 0.3);
         }
 
@@ -289,43 +352,6 @@
 
         .access-btn.active {
             background: var(--secondary);
-            color: white;
-        }
-
-        /* Call Controls */
-        .call-controls-container {
-            display: flex;
-            gap: 10px;
-            margin: 15px 0;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .call-control-btn {
-            padding: 10px 15px;
-            border-radius: 25px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s;
-            font-size: 0.9rem;
-        }
-
-        .call-control-btn.video {
-            background: var(--primary);
-            color: white;
-        }
-
-        .call-control-btn.voice {
-            background: var(--success);
-            color: white;
-        }
-
-        .call-control-btn.end {
-            background: var(--danger);
             color: white;
         }
 
@@ -828,9 +854,37 @@
             50% { opacity: 0.5; }
         }
 
-        /* Sign Legend */
-        .sign-legend {
-            display: none; /* Hidden on mobile for better space */
+        /* Sign Animations */
+        .animation-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .animation-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid var(--secondary);
+            background: white;
+            color: var(--secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .animation-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .animation-btn.active {
+            background: var(--secondary);
+            color: white;
         }
 
         /* Responsive Design */
@@ -862,36 +916,26 @@
                 grid-template-columns: repeat(5, 1fr);
             }
             
-            .sign-legend {
-                display: flex;
-                gap: 8px;
-                flex-wrap: wrap;
-                margin: 10px 0;
-                padding: 8px;
-                background: var(--light);
-                border-radius: 8px;
+            .sign-character {
+                width: 150px;
+                height: 150px;
             }
             
-            .legend-item {
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                font-size: 0.75rem;
-                padding: 4px 8px;
-                border-radius: 12px;
-                background: white;
-                border: 1px solid var(--gray-light);
-                cursor: pointer;
+            .sign-head {
+                width: 70px;
+                height: 70px;
             }
             
-            .legend-color {
-                width: 10px;
-                height: 10px;
-                border-radius: 50%;
+            .sign-body {
+                width: 90px;
+                height: 90px;
+                top: 55px;
             }
             
-            .video-container {
-                height: 300px;
+            .sign-arm {
+                width: 70px;
+                height: 25px;
+                top: 60px;
             }
         }
 
@@ -904,8 +948,30 @@
                 grid-template-columns: repeat(3, 1fr);
             }
             
-            .video-container {
+            .animated-sign-container {
                 height: 320px;
+            }
+            
+            .sign-character {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .sign-head {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .sign-body {
+                width: 100px;
+                height: 100px;
+                top: 65px;
+            }
+            
+            .sign-arm {
+                width: 80px;
+                height: 30px;
+                top: 70px;
             }
         }
 
@@ -924,13 +990,42 @@
             to { transform: rotate(360deg); }
         }
 
-        /* RTL Adjustments */
-        .fa-arrow-left::before {
-            content: "\f061";
+        /* Animation Demo */
+        .demo-signs {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
-        
-        .fa-arrow-right::before {
-            content: "\f060";
+
+        .demo-sign {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .demo-sign:nth-child(1) { animation-delay: 0s; }
+        .demo-sign:nth-child(2) { animation-delay: 0.5s; }
+        .demo-sign:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .demo-sign:hover {
+            background: var(--primary);
+            transform: scale(1.1);
         }
     </style>
 </head>
@@ -981,41 +1076,64 @@
                     </button>
                 </div>
                 
-                <!-- Call Controls -->
-                <div class="call-controls-container">
-                    <button class="call-control-btn video" onclick="requestVideoCall()">
-                        <i class="fas fa-video"></i> مكالمة فيديو
-                    </button>
-                    <button class="call-control-btn voice" onclick="requestVoiceCall()">
-                        <i class="fas fa-phone"></i> مكالمة صوتية
-                    </button>
-                    <button class="call-control-btn end" onclick="endAllCalls()">
-                        <i class="fas fa-phone-slash"></i> إنهاء المكالمة
-                    </button>
-                </div>
-                
-                <!-- Video Feed -->
-                <div class="video-container">
-                    <video id="cameraFeed" class="video-feed" autoplay muted playsinline></video>
-                    <div class="video-overlay">
-                        <div>
-                            <span id="signCount">الإشارات المكتشفة: 0</span>
+                <!-- Animated Sign Area -->
+                <div class="animated-sign-container" id="animatedSignContainer">
+                    <div class="sign-character">
+                        <div class="sign-head"></div>
+                        <div class="sign-body"></div>
+                        <div class="sign-arm arm-left"></div>
+                        <div class="sign-arm arm-right"></div>
+                    </div>
+                    <div style="color: white; text-align: center; margin-bottom: 10px;">
+                        <h3 style="margin-bottom: 5px;">منطقة الإشارات المتحركة</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">انقر على الإشارات أدناه لمشاهدة الرسوم المتحركة</p>
+                    </div>
+                    
+                    <!-- Demo Signs -->
+                    <div class="demo-signs">
+                        <div class="demo-sign" onclick="playSignAnimation('hello')">
+                            👋
                         </div>
-                        <div class="camera-controls">
-                            <button onclick="toggleCamera()" id="cameraBtn">
-                                <i class="fas fa-video"></i>
+                        <div class="demo-sign" onclick="playSignAnimation('thankyou')">
+                            🙏
+                        </div>
+                        <div class="demo-sign" onclick="playSignAnimation('help')">
+                            🆘
+                        </div>
+                    </div>
+                    
+                    <div class="sign-overlay">
+                        <div>
+                            <span id="animationStatus">جاري عرض الإشارة: مرحباً</span>
+                        </div>
+                        <div class="sign-controls">
+                            <button onclick="toggleAnimation()" id="animationBtn">
+                                <i class="fas fa-play"></i>
                             </button>
-                            <button onclick="toggleMic()" id="micBtn">
-                                <i class="fas fa-microphone"></i>
+                            <button onclick="changeAnimationSpeed()" id="speedBtn">
+                                <i class="fas fa-tachometer-alt"></i>
                             </button>
-                            <button onclick="recordSign()" id="recordBtn">
+                            <button onclick="recordAnimation()" id="recordBtn">
                                 <i class="fas fa-record-vinyl"></i>
                             </button>
-                            <button onclick="captureSign()" id="captureBtn">
-                                <i class="fas fa-camera"></i>
+                            <button onclick="shareAnimation()" id="shareBtn">
+                                <i class="fas fa-share"></i>
                             </button>
                         </div>
                     </div>
+                </div>
+                
+                <!-- Animation Controls -->
+                <div class="animation-controls">
+                    <button class="animation-btn" onclick="showSignTutorial()">
+                        <i class="fas fa-graduation-cap"></i> تعليم الإشارات
+                    </button>
+                    <button class="animation-btn" onclick="openSignDictionary()">
+                        <i class="fas fa-book"></i> قاموس الإشارات
+                    </button>
+                    <button class="animation-btn" onclick="practiceMode()">
+                        <i class="fas fa-dumbbell"></i> وضع التدريب
+                    </button>
                 </div>
                 
                 <!-- Signal Indicator -->
@@ -1032,7 +1150,7 @@
                     </div>
                     
                     <div class="sign-output" id="signOutput">
-                        <div id="detectedSign">لم يتم اكتشاف أي إشارة بعد. ابدأ بالإشارة أمام الكاميرا!</div>
+                        <div id="detectedSign">لم يتم اكتشاف أي إشارة بعد. اختر إشارة من المكتبة أدناه!</div>
                         <div id="translatedText" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;"></div>
                     </div>
                     
@@ -1083,8 +1201,8 @@
                         </div>
                     </div>
                     <div>
-                        <button class="input-button" onclick="startVideoCall()">
-                            <i class="fas fa-video"></i>
+                        <button class="input-button" onclick="openSignTutorial()">
+                            <i class="fas fa-graduation-cap"></i>
                         </button>
                         <button class="input-button" onclick="toggleTranslator()" id="translatorBtn">
                             <i class="fas fa-language"></i>
@@ -1106,7 +1224,7 @@
                 <div class="chat-messages" id="chatMessages">
                     <div class="message received">
                         <div class="message-bubble">
-                            مرحباً! أنا الدكتورة عاصم. كيف يمكنني مساعدتك اليوم؟
+                            مرحباً! أنا الدكتورة صبري. كيف يمكنني مساعدتك اليوم؟
                             <div class="message-time">2:30 م</div>
                         </div>
                     </div>
@@ -1149,15 +1267,15 @@
                     <textarea 
                         class="message-input" 
                         id="messageInput" 
-                        placeholder="اكتب رسالتك هنا... أو استخدم لغة الإشارة أعلاه"
+                        placeholder="اكتب رسالتك هنا... أو اختر إشارة من المكتبة"
                         rows="2"
                     ></textarea>
                     <div class="input-buttons">
                         <button class="input-button" onclick="sendTextMessage()">
                             <i class="fas fa-paper-plane"></i>
                         </button>
-                        <button class="input-button" onclick="toggleVoiceInput()" id="voiceBtn">
-                            <i class="fas fa-microphone"></i>
+                        <button class="input-button" onclick="openAnimationLibrary()">
+                            <i class="fas fa-play-circle"></i>
                         </button>
                         <button class="input-button" onclick="showSignTutorial()">
                             <i class="fas fa-question-circle"></i>
@@ -1223,7 +1341,7 @@
 
     <script>
         // ==============================
-        // مكتبة الإشارات بالعربية (250+ إشارة)
+        // مكتبة الإشارات بالعربية
         // ==============================
         const allSignCategories = [
             {
@@ -1232,18 +1350,18 @@
                 color: 'category-basic',
                 emoji: '👋',
                 signs: [
-                    { emoji: "👋", text: "مرحباً", description: "تحية" },
-                    { emoji: "🙏", text: "شكراً", description: "امتنان" },
-                    { emoji: "👍", text: "جيد", description: "موافقة" },
-                    { emoji: "👎", text: "سيء", description: "رفض" },
-                    { emoji: "✋", text: "توقف", description: "إيقاف" },
-                    { emoji: "👌", text: "حسناً", description: "موافقة" },
-                    { emoji: "🤙", text: "اتصل بي", description: "اتصال" },
-                    { emoji: "🤚", text: "انتظر", description: "انتظار" },
-                    { emoji: "👏", text: "تصفيق", description: "مديح" },
-                    { emoji: "🤝", text: "اتفاق", description: "صفقة" },
-                    { emoji: "💪", text: "قوي", description: "قوة" },
-                    { emoji: "✌️", text: "سلام", description: "نصر" }
+                    { emoji: "👋", text: "مرحباً", description: "تحية", animation: "wave" },
+                    { emoji: "🙏", text: "شكراً", description: "امتنان", animation: "bow" },
+                    { emoji: "👍", text: "جيد", description: "موافقة", animation: "thumbsup" },
+                    { emoji: "👎", text: "سيء", description: "رفض", animation: "thumbsdown" },
+                    { emoji: "✋", text: "توقف", description: "إيقاف", animation: "stop" },
+                    { emoji: "👌", text: "حسناً", description: "موافقة", animation: "ok" },
+                    { emoji: "🤙", text: "اتصل بي", description: "اتصال", animation: "call" },
+                    { emoji: "🤚", text: "انتظر", description: "انتظار", animation: "wait" },
+                    { emoji: "👏", text: "تصفيق", description: "مديح", animation: "clap" },
+                    { emoji: "🤝", text: "اتفاق", description: "صفقة", animation: "handshake" },
+                    { emoji: "💪", text: "قوي", description: "قوة", animation: "strong" },
+                    { emoji: "✌️", text: "سلام", description: "نصر", animation: "peace" }
                 ]
             },
             {
@@ -1252,18 +1370,18 @@
                 color: 'category-emotions',
                 emoji: '😊',
                 signs: [
-                    { emoji: "😊", text: "سعيد", description: "فرح" },
-                    { emoji: "😢", text: "حزين", description: "حزن" },
-                    { emoji: "😠", text: "غاضب", description: "غضب" },
-                    { emoji: "😨", text: "خائف", description: "خوف" },
-                    { emoji: "😲", text: "مندهش", description: "صدمة" },
-                    { emoji: "🤔", text: "يفكر", description: "تفكير" },
-                    { emoji: "😴", text: "نعسان", description: "تعب" },
-                    { emoji: "🤒", text: "مريض", description: "مرض" },
-                    { emoji: "😍", text: "حب", description: "عاطفة" },
-                    { emoji: "😞", text: "محبط", description: "خيبة أمل" },
-                    { emoji: "🤗", text: "عناق", description: "راحة" },
-                    { emoji: "😎", text: "رائع", description: "ثقة" }
+                    { emoji: "😊", text: "سعيد", description: "فرح", animation: "happy" },
+                    { emoji: "😢", text: "حزين", description: "حزن", animation: "sad" },
+                    { emoji: "😠", text: "غاضب", description: "غضب", animation: "angry" },
+                    { emoji: "😨", text: "خائف", description: "خوف", animation: "scared" },
+                    { emoji: "😲", text: "مندهش", description: "صدمة", animation: "surprised" },
+                    { emoji: "🤔", text: "يفكر", description: "تفكير", animation: "thinking" },
+                    { emoji: "😴", text: "نعسان", description: "تعب", animation: "sleepy" },
+                    { emoji: "🤒", text: "مريض", description: "مرض", animation: "sick" },
+                    { emoji: "😍", text: "حب", description: "عاطفة", animation: "love" },
+                    { emoji: "😞", text: "محبط", description: "خيبة أمل", animation: "disappointed" },
+                    { emoji: "🤗", text: "عناق", description: "راحة", animation: "hug" },
+                    { emoji: "😎", text: "رائع", description: "ثقة", animation: "cool" }
                 ]
             },
             {
@@ -1272,38 +1390,18 @@
                 color: 'category-medical',
                 emoji: '🩺',
                 signs: [
-                    { emoji: "🤕", text: "ألم", description: "إصابة" },
-                    { emoji: "🤢", text: "غثيان", description: "مرض" },
-                    { emoji: "🤮", text: "قيء", description: "تقيؤ" },
-                    { emoji: "🥵", text: "حرارة", description: "حمى" },
-                    { emoji: "🥶", text: "برد", description: "قشعريرة" },
-                    { emoji: "😵", text: "دوخة", description: "دوار" },
-                    { emoji: "🤧", text: "حساسية", description: "عطس" },
-                    { emoji: "💊", text: "دواء", description: "حبوب" },
-                    { emoji: "💉", text: "حقنة", description: "إبرة" },
-                    { emoji: "🩺", text: "طبيب", description: "ممارس" },
-                    { emoji: "🏥", text: "مستشفى", description: "مركز طبي" },
-                    { emoji: "🚑", text: "إسعاف", description: "طوارئ" }
-                ]
-            },
-            {
-                id: 'food',
-                name: 'طعام وشراب',
-                color: 'category-food',
-                emoji: '🍎',
-                signs: [
-                    { emoji: "🍎", text: "تفاحة", description: "فاكهة" },
-                    { emoji: "🍞", text: "خبز", description: "طعام" },
-                    { emoji: "🥛", text: "حليب", description: "شراب" },
-                    { emoji: "💧", text: "ماء", description: "عطش" },
-                    { emoji: "☕", text: "قهوة", description: "شراب" },
-                    { emoji: "🍽️", text: "أكل", description: "طعام" },
-                    { emoji: "🥤", text: "شرب", description: "مشروب" },
-                    { emoji: "🍕", text: "بيتزا", description: "طعام" },
-                    { emoji: "🍔", text: "برغر", description: "طعام" },
-                    { emoji: "🍜", text: "نودلز", description: "طعام" },
-                    { emoji: "🍰", text: "كيك", description: "حلوى" },
-                    { emoji: "🍦", text: "آيس كريم", description: "حلوى" }
+                    { emoji: "🤕", text: "ألم", description: "إصابة", animation: "pain" },
+                    { emoji: "🤢", text: "غثيان", description: "مرض", animation: "nausea" },
+                    { emoji: "🤮", text: "قيء", description: "تقيؤ", animation: "vomit" },
+                    { emoji: "🥵", text: "حرارة", description: "حمى", animation: "fever" },
+                    { emoji: "🥶", text: "برد", description: "قشعريرة", animation: "cold" },
+                    { emoji: "😵", text: "دوخة", description: "دوار", animation: "dizzy" },
+                    { emoji: "🤧", text: "حساسية", description: "عطس", animation: "allergy" },
+                    { emoji: "💊", text: "دواء", description: "حبوب", animation: "medicine" },
+                    { emoji: "💉", text: "حقنة", description: "إبرة", animation: "injection" },
+                    { emoji: "🩺", text: "طبيب", description: "ممارس", animation: "doctor" },
+                    { emoji: "🏥", text: "مستشفى", description: "مركز طبي", animation: "hospital" },
+                    { emoji: "🚑", text: "إسعاف", description: "طوارئ", animation: "ambulance" }
                 ]
             },
             {
@@ -1312,38 +1410,16 @@
                 color: 'category-emergency',
                 emoji: '🚨',
                 signs: [
-                    { emoji: "🚨", text: "طوارئ", description: "مساعدة عاجلة" },
-                    { emoji: "🆘", text: "مساعدة", description: "مساعدة" },
-                    { emoji: "🔥", text: "حريق", description: "خطر حريق" },
-                    { emoji: "💦", text: "ماء", description: "عطش" },
-                    { emoji: "🚑", text: "إسعاف", description: "طبي" },
-                    { emoji: "🚓", text: "شرطة", description: "مساعدة الشرطة" },
-                    { emoji: "⚠️", text: "تحذير", description: "خطر" },
-                    { emoji: "📞", text: "هاتف", description: "اتصال" },
-                    { emoji: "📍", text: "موقع", description: "أين" },
-                    { emoji: "🏃", text: "اركض", description: "هرب" },
-                    { emoji: "🆘", text: "نجدة", description: "ضائقة" },
-                    { emoji: "🚨", text: "تنبيه", description: "تحذير" }
-                ]
-            },
-            {
-                id: 'navigation',
-                name: 'ملاحة',
-                color: 'category-navigation',
-                emoji: '📍',
-                signs: [
-                    { emoji: "⬆️", text: "أعلى", description: "لأعلى" },
-                    { emoji: "⬇️", text: "أسفل", description: "لأسفل" },
-                    { emoji: "⬅️", text: "يسار", description: "جهة اليسار" },
-                    { emoji: "➡️", text: "يمين", description: "جهة اليمين" },
-                    { emoji: "📍", text: "هنا", description: "حالي" },
-                    { emoji: "🏁", text: "نهاية", description: "وجهة" },
-                    { emoji: "🔙", text: "رجوع", description: "العودة" },
-                    { emoji: "🔜", text: "قريباً", description: "قادم" },
-                    { emoji: "🔚", text: "نهاية", description: "نهائي" },
-                    { emoji: "🔝", text: "أعلى", description: "الأعلى" },
-                    { emoji: "🎯", text: "هدف", description: "غاية" },
-                    { emoji: "🧭", text: "بوصلة", description: "اتجاه" }
+                    { emoji: "🚨", text: "طوارئ", description: "مساعدة عاجلة", animation: "emergency" },
+                    { emoji: "🆘", text: "مساعدة", description: "مساعدة", animation: "help" },
+                    { emoji: "🔥", text: "حريق", description: "خطر حريق", animation: "fire" },
+                    { emoji: "💦", text: "ماء", description: "عطش", animation: "water" },
+                    { emoji: "🚑", text: "إسعاف", description: "طبي", animation: "ambulance" },
+                    { emoji: "🚓", text: "شرطة", description: "مساعدة الشرطة", animation: "police" },
+                    { emoji: "⚠️", text: "تحذير", description: "خطر", animation: "warning" },
+                    { emoji: "📞", text: "هاتف", description: "اتصال", animation: "phone" },
+                    { emoji: "📍", text: "موقع", description: "أين", animation: "location" },
+                    { emoji: "🏃", text: "اركض", description: "هرب", animation: "run" }
                 ]
             }
         ];
@@ -1399,22 +1475,6 @@
                     "أحتاج ماء",
                     "أنا تائه"
                 ]
-            },
-            {
-                id: 'social',
-                name: 'اجتماعي',
-                phrases: [
-                    "تشرفت بمعرفتك",
-                    "كيف حالك؟",
-                    "هل ترغب في...؟",
-                    "لنلتقي لتناول قهوة",
-                    "دعوة عشاء",
-                    "خطط نهاية الأسبوع؟",
-                    "اجتماع عائلي",
-                    "مبروك!",
-                    "أنا آسف",
-                    "على الرحب والسعة"
-                ]
             }
         ];
 
@@ -1423,9 +1483,9 @@
         // ==============================
         const appState = {
             mode: 'medical',
-            cameraActive: false,
-            micActive: true,
-            signDetectionActive: true,
+            animationActive: true,
+            animationSpeed: 'normal',
+            currentAnimation: 'wave',
             currentSign: null,
             messageHistory: [],
             quickSigns: [],
@@ -1433,9 +1493,6 @@
             contactOnline: true,
             currentSignCategory: 'basic',
             currentPhraseCategory: 'medical',
-            videoCallActive: false,
-            voiceCallActive: false,
-            permissionsGranted: false,
             accessibility: {
                 vibrations: false,
                 flashingAlerts: true,
@@ -1458,11 +1515,11 @@
             initializeApp();
             initializeSignCategories();
             initializePhraseCategories();
-            simulateSignRecognition();
             updateStats();
             
             // إظهار إشارة البدء
-            showSignal('SignConnect Pro جاهز!', 'info');
+            showSignal('مرحباً بكم في SignConnect Pro!', 'info');
+            startAnimationCycle();
         });
 
         function initializeApp() {
@@ -1476,11 +1533,7 @@
 
             // تهيئة مؤشرات الحالة
             updateStatus('ready', 'متصل وجاهز');
-            updateRecognitionStatus('active', 'جاهز للتعرف على لغة الإشارة');
-            
-            // بدء محاكاة اكتشاف الإشارات
-            setInterval(simulateRandomSign, 3000);
-            setInterval(updateSignCount, 3500);
+            updateRecognitionStatus('active', 'جاهز لعرض الإشارات المتحركة');
             
             // تحديث وقت الاستجابة عشوائياً
             setInterval(() => {
@@ -1603,67 +1656,158 @@
             const colors = {
                 'medical': '#ef4444',
                 'emergency': '#f59e0b',
-                'basic': '#3b82f6',
-                'social': '#10b981'
+                'basic': '#3b82f6'
             };
             return colors[categoryId] || '#64748b';
         }
 
         // ==============================
-        // نظام الإشارات
+        // نظام الرسوم المتحركة
         // ==============================
-        function showSignal(message, type = 'info') {
-            const indicator = document.getElementById('signalIndicator');
-            const text = document.getElementById('signalText');
+        function playSignAnimation(animationType) {
+            const signCharacter = document.querySelector('.sign-character');
+            const leftArm = document.querySelector('.arm-left');
+            const rightArm = document.querySelector('.arm-right');
+            const statusText = document.getElementById('animationStatus');
             
-            indicator.className = `signal-indicator signal-${type}`;
-            text.textContent = message;
+            // إيقاف جميع الرسوم المتحركة أولاً
+            signCharacter.style.animation = 'none';
+            leftArm.style.animation = 'none';
+            rightArm.style.animation = 'none';
             
-            // إظهار المؤشر
-            indicator.style.display = 'flex';
-            indicator.style.animation = 'pulse 2s infinite';
+            // إعادة تعيين المواضع
+            leftArm.style.transform = 'rotate(45deg)';
+            rightArm.style.transform = 'rotate(-45deg)';
             
-            // الإخفاء التلقائي بعد 5 ثوانٍ للإشارات المعلوماتية
-            if (type === 'info') {
-                setTimeout(() => {
-                    indicator.style.display = 'none';
-                }, 5000);
-            }
-        }
-
-        function showVisualAlert(message, type = 'info') {
-            const alert = document.getElementById('visualAlert');
-            const alertText = document.getElementById('alertText');
-            const alertIcon = document.getElementById('alertIcon');
-            
-            alertText.textContent = message;
-            
-            // تعيين الأيقونة حسب النوع
-            const icons = {
-                'info': 'fa-info-circle',
-                'warning': 'fa-exclamation-triangle',
-                'success': 'fa-check-circle',
-                'error': 'fa-times-circle'
-            };
-            
-            alertIcon.className = `fas ${icons[type] || 'fa-bell'}`;
-            
-            // تطبيق الوميض إذا كان مفعلاً
-            if (appState.accessibility.flashingAlerts) {
-                alert.classList.add('alert-flash');
-            }
-            
-            alert.style.display = 'flex';
-            
-            // الإخفاء التلقائي بعد 3 ثوانٍ
+            // تطبيق الرسوم المتحركة حسب النوع
             setTimeout(() => {
-                alert.style.display = 'none';
-                alert.classList.remove('alert-flash');
-            }, 3000);
+                switch(animationType) {
+                    case 'hello':
+                        statusText.textContent = 'جاري عرض الإشارة: مرحباً';
+                        leftArm.style.animation = 'waveLeft 1s ease-in-out 3';
+                        showSignal('عرض إشارة "مرحباً"', 'info');
+                        break;
+                    case 'thankyou':
+                        statusText.textContent = 'جاري عرض الإشارة: شكراً';
+                        leftArm.style.animation = 'waveLeft 0.8s ease-in-out 2';
+                        rightArm.style.animation = 'waveRight 0.8s ease-in-out 2';
+                        showSignal('عرض إشارة "شكراً"', 'info');
+                        break;
+                    case 'help':
+                        statusText.textContent = 'جاري عرض الإشارة: مساعدة';
+                        leftArm.style.animation = 'waveLeft 0.5s ease-in-out infinite';
+                        rightArm.style.animation = 'waveRight 0.5s ease-in-out infinite';
+                        showSignal('عرض إشارة "مساعدة" - طوارئ!', 'important');
+                        break;
+                    case 'wave':
+                        statusText.textContent = 'جاري عرض الإشارة: مرحباً';
+                        leftArm.style.animation = 'waveLeft 1s ease-in-out 3';
+                        break;
+                    case 'stop':
+                        statusText.textContent = 'جاري عرض الإشارة: توقف';
+                        leftArm.style.transform = 'rotate(90deg)';
+                        rightArm.style.transform = 'rotate(-90deg)';
+                        break;
+                    default:
+                        statusText.textContent = 'جاري عرض الإشارة';
+                        leftArm.style.animation = 'waveLeft 2s infinite ease-in-out';
+                        rightArm.style.animation = 'waveRight 2s infinite ease-in-out';
+                }
+                
+                // إعادة تطبيق الرسوم المتحركة الأساسية
+                setTimeout(() => {
+                    leftArm.style.animation = 'waveLeft 2s infinite ease-in-out';
+                    rightArm.style.animation = 'waveRight 2s infinite ease-in-out';
+                    statusText.textContent = 'جاهز لعرض الإشارة التالية';
+                }, 3000);
+            }, 100);
+        }
+
+        function toggleAnimation() {
+            const btn = document.getElementById('animationBtn');
+            const leftArm = document.querySelector('.arm-left');
+            const rightArm = document.querySelector('.arm-right');
+            
+            appState.animationActive = !appState.animationActive;
+            
+            if (appState.animationActive) {
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                leftArm.style.animationPlayState = 'running';
+                rightArm.style.animationPlayState = 'running';
+                showSignal('تم استئناف الرسوم المتحركة', 'success');
+            } else {
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+                leftArm.style.animationPlayState = 'paused';
+                rightArm.style.animationPlayState = 'paused';
+                showSignal('تم إيقاف الرسوم المتحركة مؤقتاً', 'info');
+            }
+        }
+
+        function changeAnimationSpeed() {
+            const speeds = ['slow', 'normal', 'fast'];
+            const currentIndex = speeds.indexOf(appState.animationSpeed);
+            const nextIndex = (currentIndex + 1) % speeds.length;
+            appState.animationSpeed = speeds[nextIndex];
+            
+            const leftArm = document.querySelector('.arm-left');
+            const rightArm = document.querySelector('.arm-right');
+            
+            switch(appState.animationSpeed) {
+                case 'slow':
+                    leftArm.style.animationDuration = '3s';
+                    rightArm.style.animationDuration = '3s';
+                    showSignal('سرعة الرسوم المتحركة: بطيئة', 'info');
+                    break;
+                case 'normal':
+                    leftArm.style.animationDuration = '2s';
+                    rightArm.style.animationDuration = '2s';
+                    showSignal('سرعة الرسوم المتحركة: عادية', 'info');
+                    break;
+                case 'fast':
+                    leftArm.style.animationDuration = '1s';
+                    rightArm.style.animationDuration = '1s';
+                    showSignal('سرعة الرسوم المتحركة: سريعة', 'info');
+                    break;
+            }
+        }
+
+        function recordAnimation() {
+            const btn = document.getElementById('recordBtn');
+            btn.style.backgroundColor = 'var(--danger)';
+            btn.innerHTML = '<i class="fas fa-stop"></i>';
+            
+            showSignal('جاري تسجيل الرسوم المتحركة...', 'info');
+            
+            setTimeout(() => {
+                btn.style.backgroundColor = '';
+                btn.innerHTML = '<i class="fas fa-record-vinyl"></i>';
+                showSignal('تم تسجيل الرسوم المتحركة بنجاح!', 'success');
+            }, 2000);
+        }
+
+        function shareAnimation() {
+            showSignal('جاري مشاركة الرسوم المتحركة...', 'info');
+            setTimeout(() => {
+                showSignal('تم نسخ رابط الرسوم المتحركة للحافظة', 'success');
+                showVisualAlert('تم نسخ الرابط للحافظة', 'success');
+            }, 1000);
+        }
+
+        function startAnimationCycle() {
+            // دورة عرض الرسوم المتحركة تلقائياً
+            const animations = ['hello', 'thankyou', 'help'];
+            let index = 0;
+            
+            setInterval(() => {
+                if (appState.animationActive) {
+                    playSignAnimation(animations[index]);
+                    index = (index + 1) % animations.length;
+                }
+            }, 8000);
         }
 
         // ==============================
-        // وظائف الإشارات الأساسية
+        // وظائف الإشارات
         // ==============================
         function useSign(sign) {
             appState.stats.signsUsed++;
@@ -1683,6 +1827,9 @@
             document.getElementById('confidenceFill').style.width = `${confidence}%`;
             document.getElementById('currentSign').textContent = sign.text;
             
+            // عرض الرسوم المتحركة المقابلة
+            playSignAnimation(sign.animation || 'wave');
+            
             // إضافة إلى المحادثة كرسالة مرسلة
             addMessage('sent', null, sign);
             
@@ -1696,61 +1843,6 @@
             setTimeout(() => {
                 generateResponse(sign);
             }, 800 + Math.random() * 800);
-        }
-
-        function captureSign() {
-            showSignal('جاري التقاط الإشارة للتحليل...', 'info');
-            
-            // محاكاة التقاط الإشارة
-            setTimeout(() => {
-                const category = allSignCategories[Math.floor(Math.random() * allSignCategories.length)];
-                const randomSign = category.signs[Math.floor(Math.random() * category.signs.length)];
-                
-                useSign(randomSign);
-                showSignal('تم التقاط وتحليل الإشارة!', 'success');
-            }, 1500);
-        }
-
-        function recordSign() {
-            const btn = document.getElementById('recordBtn');
-            btn.style.backgroundColor = 'var(--danger)';
-            btn.innerHTML = '<i class="fas fa-stop"></i>';
-            
-            showSignal('جاري تسجيل إشارتك للرجوع إليها لاحقاً...', 'info');
-            
-            setTimeout(() => {
-                btn.style.backgroundColor = '';
-                btn.innerHTML = '<i class="fas fa-record-vinyl"></i>';
-                showSignal('تم تسجيل الإشارة بنجاح!', 'success');
-            }, 2000);
-        }
-
-        function simulateRandomSign() {
-            if (!appState.cameraActive) return;
-            
-            if (Math.random() > 0.7) {
-                const category = allSignCategories[Math.floor(Math.random() * allSignCategories.length)];
-                const randomSign = category.signs[Math.floor(Math.random() * category.signs.length)];
-                
-                document.getElementById('detectedSign').innerHTML = `
-                    <strong>اكتشاف مباشر:</strong> ${randomSign.emoji} ${randomSign.text}
-                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 5px;">
-                        ${randomSign.description}
-                    </div>
-                `;
-                
-                const confidence = 60 + Math.floor(Math.random() * 35);
-                document.getElementById('confidenceValue').textContent = `${confidence}%`;
-                document.getElementById('confidenceFill').style.width = `${confidence}%`;
-                document.getElementById('currentSign').textContent = randomSign.text;
-            }
-        }
-
-        function updateSignCount() {
-            if (!appState.cameraActive) return;
-            
-            const count = Math.floor(Math.random() * 50) + 10;
-            document.getElementById('signCount').textContent = `الإشارات المكتشفة: ${count}`;
         }
 
         // ==============================
@@ -1885,49 +1977,6 @@
         }
 
         // ==============================
-        // إدارة المحادثات
-        // ==============================
-        function clearConversation() {
-            if (confirm("مسح جميع الرسائل في هذه المحادثة؟")) {
-                const chatMessages = document.getElementById('chatMessages');
-                chatMessages.innerHTML = '';
-                
-                // إضافة رسالة النظام
-                addMessage('system', 'تم مسح المحادثة. جاهز لرسائل جديدة.');
-                appState.messageHistory = [];
-                
-                // تحديث الإحصائيات
-                appState.stats.messagesSent = 0;
-                updateStats();
-                
-                showSignal('تم مسح المحادثة', 'info');
-                showVisualAlert('تم مسح المحادثة', 'info');
-            }
-        }
-
-        function startNewConversation() {
-            if (appState.messageHistory.length > 0 && 
-                !confirm("بدء محادثة جديدة؟ سيتم حفظ المحادثة الحالية.")) {
-                return;
-            }
-            
-            // مسح المحادثة
-            const chatMessages = document.getElementById('chatMessages');
-            chatMessages.innerHTML = '';
-            
-            // إضافة رسالة الترحيب
-            addMessage('received', 'مرحباً! أنا الدكتورة عاصم. كيف يمكنني مساعدتك اليوم؟');
-            
-            // إعادة تعيين الإحصائيات لهذه المحادثة
-            appState.stats.messagesSent = 0;
-            appState.stats.signsUsed = 0;
-            updateStats();
-            
-            showSignal('تم بدء محادثة جديدة', 'success');
-            showVisualAlert('تم بدء محادثة جديدة', 'success');
-        }
-
-        // ==============================
         // وظائف إمكانية الوصول
         // ==============================
         function toggleVibrations() {
@@ -1970,8 +2019,53 @@
         }
 
         // ==============================
-        // وظائف المساعدة
+        // وظائف إضافية
         // ==============================
+        function showSignal(message, type = 'info') {
+            const indicator = document.getElementById('signalIndicator');
+            const text = document.getElementById('signalText');
+            
+            indicator.className = `signal-indicator signal-${type}`;
+            text.textContent = message;
+            
+            indicator.style.display = 'flex';
+            indicator.style.animation = 'pulse 2s infinite';
+            
+            if (type === 'info') {
+                setTimeout(() => {
+                    indicator.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        function showVisualAlert(message, type = 'info') {
+            const alert = document.getElementById('visualAlert');
+            const alertText = document.getElementById('alertText');
+            const alertIcon = document.getElementById('alertIcon');
+            
+            alertText.textContent = message;
+            
+            const icons = {
+                'info': 'fa-info-circle',
+                'warning': 'fa-exclamation-triangle',
+                'success': 'fa-check-circle',
+                'error': 'fa-times-circle'
+            };
+            
+            alertIcon.className = `fas ${icons[type] || 'fa-bell'}`;
+            
+            if (appState.accessibility.flashingAlerts) {
+                alert.classList.add('alert-flash');
+            }
+            
+            alert.style.display = 'flex';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+                alert.classList.remove('alert-flash');
+            }, 3000);
+        }
+
         function updateStatus(status, text) {
             const indicator = document.getElementById('connectionStatus');
             const statusText = document.getElementById('statusText');
@@ -2038,17 +2132,14 @@
             startNewConversation();
             
             // إعادة تعيين الحالات
-            appState.cameraActive = false;
-            appState.micActive = true;
-            appState.signDetectionActive = true;
+            appState.animationActive = true;
+            appState.animationSpeed = 'normal';
             appState.currentSign = null;
             appState.mode = 'medical';
             
             // إعادة تعيين واجهة المستخدم
-            document.getElementById('cameraBtn').innerHTML = '<i class="fas fa-video"></i>';
-            document.getElementById('cameraBtn').style.backgroundColor = '';
-            document.getElementById('micBtn').innerHTML = '<i class="fas fa-microphone"></i>';
-            document.getElementById('micBtn').style.backgroundColor = '';
+            const animationBtn = document.getElementById('animationBtn');
+            animationBtn.innerHTML = '<i class="fas fa-pause"></i>';
             
             document.querySelectorAll('.mode-btn').forEach(btn => {
                 btn.classList.remove('active');
@@ -2059,7 +2150,7 @@
             loadPhraseCategory('medical');
             
             updateStatus('ready', 'متصل وجاهز');
-            updateRecognitionStatus('active', 'جاهز للتعرف على لغة الإشارة');
+            updateRecognitionStatus('active', 'جاهز لعرض الإشارات المتحركة');
             updateStats();
             
             showSignal('تم إعادة تعيين التطبيق بنجاح', 'success');
@@ -2067,64 +2158,60 @@
             addMessage('system', 'تم إعادة تعيين التطبيق. جاهز لمحادثة جديدة.');
         }
 
-        // وظائف المكالمات (مبسطة للعرض)
-        function requestVideoCall() {
-            showSignal('جاري طلب مكالمة فيديو...', 'info');
-            setTimeout(() => {
-                showSignal('تم الاتصال بمكالمة الفيديو!', 'success');
-                showVisualAlert('بدأت مكالمة الفيديو', 'success');
-            }, 1500);
-        }
-
-        function requestVoiceCall() {
-            showSignal('جاري طلب مكالمة صوتية...', 'info');
-            setTimeout(() => {
-                showSignal('تم الاتصال بالمكالمة الصوتية!', 'success');
-                showVisualAlert('بدأت المكالمة الصوتية', 'success');
-            }, 1500);
-        }
-
-        function endAllCalls() {
-            showSignal('تم إنهاء جميع المكالمات', 'info');
-            showVisualAlert('تم إنهاء المكالمة', 'info');
-        }
-
-        // وظائف الكاميرا والمايكروفون
-        function toggleCamera() {
-            appState.cameraActive = !appState.cameraActive;
-            const btn = document.getElementById('cameraBtn');
-            
-            if (appState.cameraActive) {
-                btn.innerHTML = '<i class="fas fa-video-slash"></i>';
-                btn.style.backgroundColor = 'var(--danger)';
-                updateRecognitionStatus('active', 'الكاميرا مفعلة - اكتشاف الإشارات يعمل');
-                showSignal('تم تفعيل الكاميرا', 'success');
-            } else {
-                btn.innerHTML = '<i class="fas fa-video"></i>';
-                btn.style.backgroundColor = '';
-                updateRecognitionStatus('inactive', 'الكاميرا مغلقة - اكتشاف الإشارات متوقف');
-                showSignal('تم إيقاف الكاميرا', 'info');
+        function clearConversation() {
+            if (confirm("مسح جميع الرسائل في هذه المحادثة؟")) {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = '';
+                
+                addMessage('system', 'تم مسح المحادثة. جاهز لرسائل جديدة.');
+                appState.messageHistory = [];
+                
+                appState.stats.messagesSent = 0;
+                updateStats();
+                
+                showSignal('تم مسح المحادثة', 'info');
+                showVisualAlert('تم مسح المحادثة', 'info');
             }
         }
 
-        function toggleMic() {
-            appState.micActive = !appState.micActive;
-            const btn = document.getElementById('micBtn');
-            
-            if (appState.micActive) {
-                btn.innerHTML = '<i class="fas fa-microphone"></i>';
-                btn.style.backgroundColor = 'var(--success)';
-                showSignal('تم تفعيل المايكروفون', 'success');
-            } else {
-                btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
-                btn.style.backgroundColor = 'var(--danger)';
-                showSignal('تم إيقاف المايكروفون', 'info');
+        function startNewConversation() {
+            if (appState.messageHistory.length > 0 && 
+                !confirm("بدء محادثة جديدة؟ سيتم حفظ المحادثة الحالية.")) {
+                return;
             }
+            
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            
+            addMessage('received', 'مرحباً! أنا الدكتورة صبري. كيف يمكنني مساعدتك اليوم؟');
+            
+            appState.stats.messagesSent = 0;
+            appState.stats.signsUsed = 0;
+            updateStats();
+            
+            showSignal('تم بدء محادثة جديدة', 'success');
+            showVisualAlert('تم بدء محادثة جديدة', 'success');
         }
 
-        // وظائف إضافية
-        function startVideoCall() {
-            showSignal('بدء مكالمة فيديو مع الدكتور...', 'info');
+        // وظائف التعليم والتدريب
+        function showSignTutorial() {
+            showSignal('تعليم الإشارات: 1. انظر إلى الرسوم المتحركة 2. كرر الحركة 3. تدرب ببطء 4. اطلب المساعدة إذا لزم الأمر', 'info');
+        }
+
+        function openSignDictionary() {
+            showSignal('فتح قاموس الإشارات...', 'info');
+        }
+
+        function practiceMode() {
+            showSignal('تفعيل وضع التدريب. جاهز للتدرب على الإشارات!', 'success');
+        }
+
+        function openAnimationLibrary() {
+            showSignal('فتح مكتبة الرسوم المتحركة...', 'info');
+        }
+
+        function openSignTutorial() {
+            showSignal('فتح دروس تعليم الإشارات...', 'info');
         }
 
         function toggleTranslator() {
@@ -2137,33 +2224,6 @@
             } else {
                 btn.style.backgroundColor = '';
                 showSignal('تم إيقاف الترجمة الفورية', 'info');
-            }
-        }
-
-        function toggleVoiceInput() {
-            const btn = document.getElementById('voiceBtn');
-            const isActive = btn.classList.toggle('active');
-            
-            if (isActive) {
-                btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
-                btn.style.backgroundColor = 'var(--danger)';
-                showSignal('تم تفعيل الإدخال الصوتي', 'info');
-            } else {
-                btn.innerHTML = '<i class="fas fa-microphone"></i>';
-                btn.style.backgroundColor = '';
-                showSignal('تم إيقاف الإدخال الصوتي', 'info');
-            }
-        }
-
-        function showSignTutorial() {
-            showSignal('للمساعدة في لغة الإشارة: 1. واجه الكاميرا بوضوح 2. استخدم منطقة جيدة الإضاءة 3. أشر ببطء ووضوح 4. استخدم يد واحدة في كل مرة للإشارات المعقدة', 'info');
-        }
-
-        function simulateSignRecognition() {
-            if (Math.random() > 0.6) {
-                const category = allSignCategories[Math.floor(Math.random() * allSignCategories.length)];
-                const randomSign = category.signs[Math.floor(Math.random() * category.signs.length)];
-                useSign(randomSign);
             }
         }
     </script>
